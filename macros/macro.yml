@@ -7,17 +7,17 @@ macros:
        list of strings if already supplied'
     arguments:
       - name: relation
-        type: 'Relation'
+        type: any
         description: 'Relation passed with Jinja ref syntax'
 
   - name: get_matches
     description: Returns list of strings matching provided regular expression
     arguments:
     - name: input_list
-      type: 'List'
+      type: list[string]
       description: 'List of characters'
     - name: regex
-      type: 'Character'
+      type: string
       description: 'Regular expression to be used for comparison in re.match()'
    
   - name: across
@@ -28,16 +28,16 @@ macros:
       not after the final loop. If desired, this must be done manually.'
     arguments: &argsAcross
     - name: var_list
-      type: 'List'
+      type: list[string]
       description: List of variables over which to apply logic block
     - name: script_string
-      type: 'String'
+      type: string
       description: >
         'String of script to include for each variable 
         with variable name abstracted to \{\{var\}\}.
         By default, will return column names with no transformation.'
     - name: final_comma
-      type: 'Boolean'
+      type: bool
       description: > 
         'false (default) or true to denote whether to include terminal comma.
         This is particularly useful if var_list may return null. In that case,
@@ -54,10 +54,10 @@ macros:
       greatest(\{\{var\}\}) would be replaced with greatest(a,b,c). '
     arguments:
     - name: var_list
-      type: 'List'
+      type: list[string]
       description: List of variables over which to apply logic block
     - name: script_string
-      type: 'String'
+      type: string
       description: >
         'String of script to include for each variable 
         with variable name abstracted to \{\{var\}\} or provided
@@ -70,10 +70,10 @@ macros:
       marked with \{\{var\}\}. Conditions are separated by logical OR.'
     arguments: &argsIf
     - name: var_list
-      type: 'List'
+      type: list[string]
       description: List of variables over which to apply logic block
     - name: script_string
-      type: 'String'
+      type: string
       description: >
         'String of script to include for each variable 
         with variable name abstracted to \{\{var\}\}'
@@ -91,10 +91,10 @@ macros:
       which start with a specified string
     arguments: &args 
     - name: string
-      type: 'String'
+      type: string
       description: String to match
     - name: relation
-      type: 'Relation'
+      type: any
       description: >
         'Relation whose column names should be evaluated for matches.
         If list of column names has already been obtained with a separate
@@ -124,10 +124,10 @@ macros:
       which exactly match any of a list of strings
     arguments: &argsOneOf 
     - name: strings
-      type: 'List'
+      type: list[string]
       description: List of strings against which to compare column names
     - name: relation
-      type: 'Relation'
+      type: any
       description: Relation whose column names should be evaluated for matches or list of column names
 
   - name: not_one_of
@@ -148,7 +148,7 @@ macros:
       which start with specified string
     arguments:
       - name: relation
-        type: 'Relation'
+        type: any
         description: 'Relation passed with Jinja ref syntax or list of column names'
 
   - name: where
@@ -157,12 +157,12 @@ macros:
       which are identified as a specific type
     arguments:
       - name: fn
-        type: 'String'
+        type: string
         description: >
           String with name of function for dbt Column class which identifies type.
           Currently supports 'is_numeric', 'is_number', 'is_float', 'is_string'
-      - name: relaiton
-        type: 'Relation'
+      - name: relation
+        type: relation
         description: >
           Relation passed with Jinja ref syntax. Note that unlike other macros,
           a list of column names is not supported for this function because
